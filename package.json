@@ -1,0 +1,37 @@
+{
+  "name": "bun-tui",
+  "version": "0.1.0",
+  "description": "Bun, TypeScript, React, and Ink TUI template",
+  "packageManager": "bun@1.3.14",
+  "module": "src/main.tsx",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "bun-tui": "./src/main.tsx"
+  },
+  "scripts": {
+    "dev": "bun src/dev.tsx",
+    "start": "bun src/main.tsx",
+    "prebuild": "mkdir -p dist",
+    "build": "bun build src/main.tsx --compile --outfile dist/bun-tui && bun run verify-build dist/bun-tui && rm -f .*.bun-build",
+    "verify-build": "bun scripts/verify-production-build.ts",
+    "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "check": "biome check . && bun run typecheck",
+    "fix": "biome check --write .",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "ink": "7.0.5",
+    "react": "19.2.4",
+    "react-devtools-core": "6.1.5"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.4.15",
+    "@types/bun": "1.3.14",
+    "@types/react": "19.2.14",
+    "husky": "9.1.7",
+    "ink-testing-library": "^4.0.0",
+    "typescript": "6.0.3"
+  }
+}
